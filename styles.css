@@ -635,3 +635,5 @@ html{scroll-padding-top:calc(var(--site-header-height,94px) + 16px)}.header{posi
     scroll-behavior: smooth;
   }
 }
+
+#mentor .mentor-photo-artwork { background: url(data:image/webp;base64,UklGRi4BAABXRUJQVlA4ICIBAABQBgCdASoeABQAPwForE6rJaQiMAgBYCAJbACdMoSCv8Y+AYwc7X6I0dzy+TXZSqdNre/OQoHDi/u5EAD+7Jw6+LNAFS7h3pz9Z8/JiMLRGNgltIrk2L23vw9P9EaDmP9aOlyuItUomam7u9hER8V4AB+O3kQh35l1QCMWsdOBTH3bVDamVMOz6rP1B74hQYtde5nzFeNNtOmCXpBWE0zTN2kU1uaADizmzdsrewcCniE8cyc7+YaICkRY8SsuLFZsE5zrcrQj0YWBVyhHmWvRd/KfcgnyK4Iuj/GliFy61Pf8LJBQ0Bx8xvSnp8hdJtxSiUvL26fl/8h5rFYpBW5LR3ilZ8IzfPi161T6R3dQbOmH/rFdJngo0FYSdOtDQQAAAA==) center / 100% 100% no-repeat; }

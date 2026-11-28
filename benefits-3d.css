@@ -13,3 +13,15 @@
  #trading-benefits .benefit-copy>h3{grid-column:2;grid-row:1;align-self:center;min-width:0;margin:0;overflow-wrap:normal;word-break:normal;-webkit-hyphens:none;hyphens:none}
  #trading-benefits .benefit-copy>p{grid-column:1 / -1;grid-row:2;min-width:0;margin:0}
 }
+
+/* Keep the lightweight poster visible while the animation downloads. */
+#trading-benefits .benefit-icon { position: relative; }
+#trading-benefits .benefit-motion { position: absolute; inset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #trading-benefits .benefit-icon .benefit-motion { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #trading-benefits .benefit-icon.is-animated img[data-animation] { visibility: hidden; }
+}
