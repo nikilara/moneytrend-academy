@@ -58,8 +58,6 @@ html{scroll-padding-top:calc(var(--site-header-height,94px) + 16px)}.header{posi
 #mentor .mentor-photo-artwork{position:absolute;top:0;left:77%;height:100%;width:auto;aspect-ratio:3 / 2;transform:translateX(-77%)}
 #mentor .mentor-laptop-logo{position:absolute;left:55.5%;top:83%;width:10%;height:auto;display:block;border-radius:50%;transform:translate(-50%,-50%) rotate(4deg) skewX(8deg)}
 #mentor .mentor-copy{min-width:0}
-#mentor .mentor-contact{max-width:100%;gap:20px;white-space:normal}
-#mentor .mentor-contact span{flex:0 0 auto}
 @media(max-width:700px){#mentor .mentor-photo-artwork{left:78%;transform:translateX(-78%)}}
 
 /* Founder layout: the quote and centered contact sit below the photo/biography columns. */
@@ -542,12 +540,12 @@ html{scroll-padding-top:calc(var(--site-header-height,94px) + 16px)}.header{posi
 
 /* Public Telegram channel CTAs: separate from personal contact links. */
 .hero-channel-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:23px auto 0;color:#dce5f0;font-size:14px;font-weight:600;line-height:1.6;text-align:center;text-decoration:none;transition:color .2s}
-.hero-channel-link svg,.site-footer-channel svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--green)}
+.hero-channel-link svg,.telegram-channel-link svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--green)}
 .hero-channel-link:hover,.hero-channel-link:focus-visible{color:var(--green)}
-#site-footer .site-footer-channel{display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;margin:17px auto 0;padding:12px 14px;border:1px solid #c49aff55;border-radius:11px;background:#27263c88;color:#e5e4f5;font-size:12px;line-height:1.5;text-align:center;text-decoration:none;transition:background .2s,border-color .2s}
-#site-footer .site-footer-channel strong{font-weight:700;color:var(--green)}
-#site-footer .site-footer-channel:hover,#site-footer .site-footer-channel:focus-visible{background:#3a3355;border-color:var(--green)}
-@media(max-width:700px){.hero-channel-link{max-width:calc(100% - 30px);font-size:12px;gap:7px;margin-top:20px}.hero-channel-link svg{width:19px;height:19px}#site-footer .site-footer-channel{font-size:11px;padding:11px 9px;gap:6px}}
+.telegram-channel-link{display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;margin:17px auto 0;padding:12px 14px;border:1px solid #c49aff55;border-radius:11px;background:#27263c88;color:#e5e4f5;font-size:12px;line-height:1.5;text-align:center;text-decoration:none;transition:background .2s,border-color .2s}
+.telegram-channel-link strong{font-weight:700;color:var(--green)}
+.telegram-channel-link:hover,.telegram-channel-link:focus-visible{background:#3a3355;border-color:var(--green)}
+@media(max-width:700px){.hero-channel-link{max-width:calc(100% - 30px);font-size:12px;gap:7px;margin-top:20px}.hero-channel-link svg{width:19px;height:19px}.telegram-channel-link{font-size:11px;padding:11px 9px;gap:6px}}
 
 /* Make the first-screen channel invitation visible without competing with primary buttons. */
 .hero-channel-link{margin-top:38px;padding:13px 20px;border:1px solid #bdff6670;border-radius:12px;background:#1e2839cc;box-shadow:0 0 24px #bdff6614;color:#f2f5f9;font-size:15px}
