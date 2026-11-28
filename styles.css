@@ -586,3 +586,54 @@ html{scroll-padding-top:calc(var(--site-header-height,94px) + 16px)}.header{posi
 @media(max-width:700px){
   #site-header{background:#131425;border-bottom:1px solid #b5b8f533;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* Set the responsive navigation state before JavaScript runs. */
+@media (max-width: 1100px) {
+  #site-header:not(.is-menu-open) #site-nav-panel {
+    display: none;
+  }
+}
+
+@media (min-width: 1101px) {
+  #site-menu-toggle {
+    display: none;
+  }
+}
+
+/* Keep the mobile header above the page's scrollable area. */
+@media (max-width: 700px) {
+  html.site-home,
+  .site-home body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .site-home body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .site-home #site-header {
+    flex: 0 0 auto;
+  }
+
+  #site-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-top: 16px;
+  }
+
+  body:has(dialog[open]) #site-scroll {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  #site-scroll {
+    scroll-behavior: smooth;
+  }
+}

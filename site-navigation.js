@@ -6,6 +6,8 @@
   const nav = document.getElementById('site-navigation');
   if (!header || !button || !panel || !nav) return;
   const compact = window.matchMedia('(max-width: 1100px)');
+  const phone = window.matchMedia('(max-width: 700px)');
+  const pageScroll = document.getElementById('site-scroll');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let open = false;
 
@@ -30,6 +32,16 @@
     open = !open;
     applyMode();
   });
+  document.querySelectorAll('a.brand[href="#"]').forEach(link => link.addEventListener('click', event => {
+    if (!phone.matches || !pageScroll || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    closeMenu();
+    if (window.location.hash) {
+      try { window.history.pushState(null, '', window.location.pathname + window.location.search); }
+      catch { /* The page can still scroll if history is unavailable. */ }
+    }
+    pageScroll.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }));
   nav.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const hash = link.getAttribute('href');
@@ -37,15 +49,21 @@
     if (!target) return;
     event.preventDefault();
     closeMenu();
-    const offset = getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().height + 16 : 16;
-    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
     if (window.location.hash !== hash) {
       try { window.history.pushState(null, '', hash); }
       catch { /* Embedded previews may restrict history; scrolling remains available. */ }
     }
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
-    window.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    const behavior = reducedMotion.matches ? 'instant' : 'smooth';
+    if (phone.matches && pageScroll) {
+      const top = target.getBoundingClientRect().top - pageScroll.getBoundingClientRect().top + pageScroll.scrollTop - 16;
+      pageScroll.scrollTo({ top: Math.max(0, top), behavior });
+      return;
+    }
+    const offset = getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().height + 16 : 16;
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({ top, behavior });
   }));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && open) {
