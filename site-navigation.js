@@ -6,7 +6,6 @@
   const nav = document.getElementById('site-navigation');
   if (!header || !button || !panel || !nav) return;
   const compact = window.matchMedia('(max-width: 1100px)');
-  const mobile = window.matchMedia('(max-width: 700px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let open = false;
 
@@ -14,9 +13,6 @@
     document.documentElement.style.setProperty('--site-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
   }
   function applyMode() {
-    // Keep the site header sticky on mobile as well as desktop.
-    header.style.position = '';
-    header.style.top = '';
     if (!compact.matches) open = false;
     button.hidden = !compact.matches;
     panel.hidden = compact.matches && !open;
@@ -60,8 +56,6 @@
   document.addEventListener('pointerdown', event => {
     if (open && !header.contains(event.target)) closeMenu();
   });
-  if (mobile.addEventListener) mobile.addEventListener('change', applyMode);
-  else mobile.addListener(applyMode);
   if (compact.addEventListener) compact.addEventListener('change', applyMode);
   else compact.addListener(applyMode);
   window.addEventListener('resize', updateHeaderHeight);
