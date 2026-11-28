@@ -585,3 +585,9 @@ html{scroll-padding-top:calc(var(--site-header-height,94px) + 16px)}.header{posi
   .hero-actions .button{display:inline-flex;width:max-content;max-width:calc(100vw - 36px);min-height:53px;height:auto;justify-content:space-between;gap:18px;padding:14px 19px;font-size:12px;line-height:1.4;text-align:left;white-space:nowrap}
   .hero-actions .button span{font-size:22px;flex:0 0 auto}
 }
+
+/* iOS embedded browsers: keep the sticky mobile navigation legible under browser chrome. */
+@media(max-width:700px){
+  #site-header{position:sticky;top:env(safe-area-inset-top, 0px);z-index:100;background:#131425;border-bottom:1px solid #b5b8f533;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html{scroll-padding-top:calc(var(--site-header-height, 80px) + env(safe-area-inset-top, 0px))}
+}
