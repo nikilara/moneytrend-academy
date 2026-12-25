@@ -176,3 +176,60 @@
 @media(max-width:700px){
   #site-footer .site-footer-owner-name{white-space:nowrap}
 }
+
+/* Four-column footer with separate private contacts and public social channels. */
+#site-footer .site-footer-columns--social{grid-template-columns:minmax(0,1.18fr) minmax(0,.94fr) minmax(0,1.12fr) minmax(0,1.16fr);gap:20px;align-items:stretch}
+#site-footer .site-footer-columns--social .site-footer-column+.site-footer-column{padding-left:20px}
+#site-footer .site-footer-columns--social .site-footer-column h3{font-size:14px;letter-spacing:.65px;gap:9px;line-height:1.4;white-space:normal}
+#site-footer .site-footer-columns--social #footer-contact-title,
+#site-footer .site-footer-columns--social #footer-social-title{display:flex;justify-content:center;text-align:center}
+#site-footer .site-footer-columns--social .site-footer-contacts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+#site-footer .site-footer-columns--social .site-footer-contact{width:100%;min-height:48px;flex-direction:row;justify-content:flex-start;gap:9px;padding:11px 12px;text-align:left;font-size:13px;white-space:normal;border-radius:11px}
+#site-footer .site-footer-columns--social .site-footer-contact-icon{width:24px;height:24px}
+#site-footer .site-footer-columns--social .site-footer-contacts li:first-child .site-footer-contact-icon{color:var(--purple)}
+#site-footer .site-footer-contact-arrow{margin-left:auto;color:var(--purple);font-size:19px;line-height:1}
+#site-footer .site-footer-socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:22px 0 0;align-items:start}
+#site-footer .site-footer-socials li{margin:0;min-width:0}
+#site-footer .site-footer-social{display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--text);text-decoration:none;font-size:clamp(10px,.8vw,13px);font-weight:500;line-height:1.25;text-align:center}
+#site-footer .site-footer-social-icon{width:clamp(36px,4vw,56px);max-width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:25%;box-shadow:0 4px 12px #0004;transition:transform .18s,box-shadow .18s}
+#site-footer .site-footer-social-icon svg{width:67%;height:67%;display:block}
+#site-footer .site-footer-social-icon--telegram{background:linear-gradient(150deg,#10bafb,#078bd5)}
+#site-footer .site-footer-social-icon--instagram{background:radial-gradient(circle at 20% 100%,#ffd765 0,#ff8a31 24%,#e32687 52%,#a515cb 75%,#5a24ee 100%)}
+#site-footer .site-footer-social-icon--tiktok{background:#050509;border:1px solid #c49affaa}
+#site-footer .site-footer-social-icon--vk{background:linear-gradient(145deg,#6366ff,#4231d8)}
+#site-footer .site-footer-social:hover .site-footer-social-icon{transform:translateY(-3px);box-shadow:0 5px 18px #c49aff45}
+#site-footer .site-footer-social:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:5px}
+#site-footer .site-footer-columns--social .site-footer-owner-name{white-space:normal}
+@media(min-width:1250px){
+  #site-footer .site-footer-columns--social{gap:26px}
+  #site-footer .site-footer-columns--social .site-footer-column+.site-footer-column{padding-left:26px}
+}
+@media(min-width:701px) and (max-width:1200px){
+  #site-footer .site-footer-columns--social{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  #site-footer .site-footer-columns--social .site-footer-column:nth-child(3){border-left:0;padding-left:0}
+  #site-footer .site-footer-columns--social .site-footer-column:nth-child(n+3){border-top:1px solid #c49aff2b;padding-top:24px}
+  #site-footer .site-footer-columns--social .site-footer-socials{max-width:330px;margin-inline:auto}
+  #site-footer .site-footer-columns--social .site-footer-social{font-size:13px}
+  #site-footer .site-footer-columns--social .site-footer-social-icon{width:52px}
+}
+@media(max-width:700px){
+  #site-footer .site-footer-columns--social{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+  #site-footer .site-footer-columns--social .site-footer-column+.site-footer-column{padding-left:0}
+  #site-footer .site-footer-columns--social .site-footer-column{padding-block:20px}
+  #site-footer .site-footer-columns--social .site-footer-column h3{margin-bottom:14px;font-size:14px}
+  #site-footer .site-footer-columns--social .site-footer-contact{font-size:14px;min-height:48px;padding:11px 14px}
+  #site-footer .site-footer-columns--social .site-footer-socials{max-width:380px;margin:18px auto 0;gap:5px}
+  #site-footer .site-footer-columns--social .site-footer-social{font-size:clamp(10px,3vw,13px)}
+  #site-footer .site-footer-columns--social .site-footer-social-icon{width:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  #site-footer .site-footer-social-icon{transition:none}
+  #site-footer .site-footer-social:hover .site-footer-social-icon{transform:none}
+}
+
+@media(min-width:1201px) and (max-width:1350px){
+  #site-footer .site-footer-columns--social{gap:16px}
+  #site-footer .site-footer-columns--social .site-footer-column+.site-footer-column{padding-left:16px}
+  #site-footer .site-footer-columns--social .site-footer-contact{font-size:12px;padding-inline:8px;gap:6px}
+  #site-footer .site-footer-columns--social .site-footer-contact-icon{width:22px;height:22px}
+}
