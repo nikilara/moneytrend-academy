@@ -233,3 +233,11 @@
   #site-footer .site-footer-columns--social .site-footer-contact{font-size:12px;padding-inline:8px;gap:6px}
   #site-footer .site-footer-columns--social .site-footer-contact-icon{width:22px;height:22px}
 }
+
+/* Keep contact labels compact and allow the proprietor name to flow naturally. */
+#site-footer .site-footer-columns--social .site-footer-owner-name{display:inline}
+@media(min-width:1201px) and (max-width:1450px){
+  #site-footer .site-footer-columns--social .site-footer-contact{font-size:12px;gap:6px;padding-inline:8px}
+  #site-footer .site-footer-columns--social .site-footer-contact-icon{width:22px;height:22px}
+  #site-footer .site-footer-columns--social .site-footer-contact-arrow{font-size:16px}
+}
