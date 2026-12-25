@@ -182,7 +182,7 @@
 #site-footer .site-footer-columns--social .site-footer-column+.site-footer-column{padding-left:20px}
 #site-footer .site-footer-columns--social .site-footer-column h3{font-size:14px;letter-spacing:.65px;gap:9px;line-height:1.4;white-space:normal}
 #site-footer .site-footer-columns--social #footer-contact-title,
-#site-footer .site-footer-columns--social #footer-social-title{display:flex;justify-content:center;text-align:center}
+#site-footer .site-footer-columns--social #footer-social-title{display:flex;justify-content:flex-start;text-align:left}
 #site-footer .site-footer-columns--social .site-footer-contacts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
 #site-footer .site-footer-columns--social .site-footer-contact{width:100%;min-height:48px;flex-direction:row;justify-content:flex-start;gap:9px;padding:11px 12px;text-align:left;font-size:13px;white-space:normal;border-radius:11px}
 #site-footer .site-footer-columns--social .site-footer-contact-icon{width:24px;height:24px}
